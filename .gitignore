@@ -1,0 +1,52 @@
+# 环境与凭据
+.env
+.env.local
+*.pem
+*.key
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 构建与依赖
+node_modules/
+target/
+dist/
+build/
+coverage/
+*.egg-info/
+*.egg
+
+# Python 缓存与工具缓存
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 运行时产物（跑批输出、日志、本地数据、导出清单）
+out/
+exports/
+logs/
+data/
+*.log
+*.tmp
+*.temp
+# 合成规模集与压测运行时数据（由 scripts 生成，不入库）
+tests/stress/scale/
+tests/stress/bench/
+*.sqlite3
+.benchmarks/
+# 截图采集用临时台账（capture_ui_states.py 跑完即清理，双保险）
+docs/screenshots/.capture_*
+
+# 轮次元数据（不属于产品）
+score.json
+
+# 操作系统
+.DS_Store
+Thumbs.db

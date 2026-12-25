@@ -1,0 +1,30 @@
+MIT License
+
+Copyright (c) 2026 energy-anomaly-detect contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+第三方组件声明：本产品检测机制参考了一个采用 BSD 2-Clause License 发布的
+开源时序异常检测引擎的设计（受限候选集选型、越界即拒、滑窗映射、贡献解释、
+质量门控）。该产品**未将其源代码纳入本产品产物**——检测器知识库、五类检测器
+实现、判定内核、闭环写回与桌面壳均为本产品面向院内环境独立编写。源项目版权
+声明与许可全文见随附 NOTICE 文件及轮次项目 spec.md「开源对照」一节。
+BSD 2-Clause 许可允许闭源分发与再授权，故本产品以 MIT 发布不与源许可冲突。

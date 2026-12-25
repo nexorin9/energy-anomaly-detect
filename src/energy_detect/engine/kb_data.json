@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "_comment": "院内最小检测器知识库（Task 8 / 24）。pyod 包院内离线不可安装（PyPI 不可达），按 plan.md 风险预案退化为『自建最小 KB + 复用 _ts_utils 语义』，但选型/越界即拒/解释三件套的行为契约照旧（对照测试 tests/test_planning.py 守住）。源语义真源为 github_ref/pyod 摘录（只读证据，产品代码不 import）：ad_engine.py:346 get_kb_for_routing（模态严格过滤 + exclude_detectors 硬排除 + 模态基准排序键，缺键 999 排最后）与 _kb_router.py（evaluate_rules / rule_matches / eval_condition / make_plan / suggest_alternative）。排序字段口径：benchmark_rank / precision_rank / recall_rank 均为 0–1 质量分（越高越好）；kb.py 的 _to_sort_key 将其转为升序排序键（-score），缺键仍用源 999 哨兵排最后，排序算法形状与源 ad_engine.py:438-463 一致。数值为经验推断（院内离线、未跑真实基准），待动力科按本院计量口径确认后固化。",
+  "detectors": [
+    {
+      "name": "kshape",
+      "category": "shape_based",
+      "data_types": ["time_series"],
+      "status": "shipped",
+      "requires_torch": false,
+      "accepts_random_state": true,
+      "default_contamination": 0.10,
+      "benchmark_rank": {"TSB_AD_overall": 0.72},
+      "precision_rank": 0.82,
+      "recall_rank": 0.55,
+      "strengths": ["对恒值/形态类异常敏感", "不依赖分布假设，短序列也可用"],
+      "weaknesses": ["对长序列成本高", "对渐变漂移不敏感"],
+      "best_for": "constant",
+      "avoid_when": "序列过短或计算预算紧张"
+    },
+    {
+      "name": "matrix_profile",
+      "category": "shape_based",
+      "data_types": ["time_series"],
+      "status": "shipped",
+      "requires_torch": false,
+      "accepts_random_state": false,
+      "default_contamination": 0.10,
+      "benchmark_rank": {"TSB_AD_overall": 0.78},
+      "precision_rank": 0.78,
+      "recall_rank": 0.68,
+      "strengths": ["对阶跃/变点类异常敏感（MPCD 谱）", "无需训练，确定性输出"],
+      "weaknesses": ["序列过长时内存与时间开销大", "对单点尖峰不敏感"],
+      "best_for": "step",
+      "avoid_when": "序列过长（先窗口化再检测）"
+    },
+    {
+      "name": "spectral_residual",
+      "category": "frequency",
+      "data_types": ["time_series"],
+      "status": "shipped",
+      "requires_torch": false,
+      "accepts_random_state": false,
+      "default_contamination": 0.10,
+      "benchmark_rank": {"TSB_AD_overall": 0.65},
+      "precision_rank": 0.62,
+      "recall_rank": 0.74,
+      "strengths": ["对漂移/趋势类异常敏感（频域残差）", "对季节性成分稳健"],
+      "weaknesses": ["需要足够长的序列估计频谱", "对孤立单点不敏感"],
+      "best_for": "drift",
+      "avoid_when": "序列过短（频谱估计不可靠）"
+    },
+    {
+      "name": "iforest",
+      "category": "ensemble",
+      "data_types": ["time_series", "tabular"],
+      "status": "shipped",
+      "requires_torch": false,
+      "accepts_random_state": true,
+      "default_contamination": 0.10,
+      "benchmark_rank": {"TSB_AD_overall": 0.70, "ADBench_overall": 0.68},
+      "precision_rank": 0.70,
+      "recall_rank": 0.72,
+      "strengths": ["通用兜底：离群团/多维特征都可用", "训练与检测快，内存占用低"],
+      "weaknesses": ["对时序上下文（顺序）不敏感", "高维稀疏特征上精度下降"],
+      "best_for": "outlier_cluster",
+      "avoid_when": "需要显式利用时间顺序的形态判定"
+    },
+    {
+      "name": "ecod",
+      "category": "statistical",
+      "data_types": ["time_series", "tabular"],
+      "status": "shipped",
+      "requires_torch": false,
+      "accepts_random_state": false,
+      "default_contamination": 0.10,
+      "benchmark_rank": {"TSB_AD_overall": 0.60, "ADBench_overall": 0.62},
+      "precision_rank": 0.58,
+      "recall_rank": 0.80,
+      "strengths": ["无参统计法：对尖峰/整体抬升召回好", "极轻量，可整批跑"],
+      "weaknesses": ["假设各维度近似独立", "对形态类（恒值/阶跃）不敏感"],
+      "best_for": "spike",
+      "avoid_when": "维度间强相关且需要精细判别"
+    },
+    {
+      "name": "time_series_od",
+      "category": "deep",
+      "data_types": ["time_series"],
+      "status": "unavailable_no_torch",
+      "requires_torch": true,
+      "accepts_random_state": true,
+      "default_contamination": 0.10,
+      "benchmark_rank": {"TSB_AD_overall": 0.80},
+      "precision_rank": 0.66,
+      "recall_rank": 0.86,
+      "strengths": ["深度对比学习：综合基准排序最高", "对复杂形态泛化好"],
+      "weaknesses": ["需 torch 运行时与显存", "可复现性依赖框架级种子"],
+      "best_for": "general_time_series",
+      "avoid_when": "无 torch 环境（院内默认）",
+      "reason": "深度对比学习检测器需 torch；院内环境默认不启用，启用需显式开关 allow_torch_detectors=True 并在计划里留痕"
+    },
+    {
+      "name": "lstm_ad",
+      "category": "deep",
+      "data_types": ["time_series"],
+      "status": "disabled_in_hospital",
+      "requires_torch": true,
+      "accepts_random_state": true,
+      "default_contamination": 0.10,
+      "benchmark_rank": {},
+      "strengths": ["深度时序重构（LSTM-AD）"],
+      "weaknesses": ["需 torch 与训练数据", "院内无审定权重来源"],
+      "best_for": "",
+      "avoid_when": "院内环境一律禁用",
+      "reason": "需 PyTorch 且依赖预训练权重；院内离线环境不可达 PyPI、无审定权重源，按安全纪律禁用，不入 shipped 候选集"
+    },
+    {
+      "name": "anomaly_transformer",
+      "category": "deep",
+      "data_types": ["time_series"],
+      "status": "disabled_in_hospital",
+      "requires_torch": true,
+      "accepts_random_state": true,
+      "default_contamination": 0.10,
+      "benchmark_rank": {},
+      "strengths": ["Transformer 重构式时序异常检测"],
+      "weaknesses": ["需 torch 与训练数据", "院内无审定权重来源"],
+      "best_for": "",
+      "avoid_when": "院内环境一律禁用",
+      "reason": "需 PyTorch 且依赖预训练权重；院内离线环境不可达 PyPI、无审定权重源，按安全纪律禁用，不入 shipped 候选集"
+    },
+    {
+      "name": "sand",
+      "category": "deep",
+      "data_types": ["time_series"],
+      "status": "disabled_in_hospital",
+      "requires_torch": true,
+      "accepts_random_state": true,
+      "default_contamination": 0.10,
+      "benchmark_rank": {},
+      "strengths": ["自注意力异常检测（SAND）"],
+      "weaknesses": ["需 torch 与训练数据", "院内无审定权重来源"],
+      "best_for": "",
+      "avoid_when": "院内环境一律禁用",
+      "reason": "需 PyTorch 且依赖预训练权重；院内离线环境不可达 PyPI、无审定权重源，按安全纪律禁用，不入 shipped 候选集"
+    }
+  ],
+  "priority_axes": {
+    "few_false_positive": {
+      "top_k": 2,
+      "sort_key": "precision_rank",
+      "description": "少误报：巡检班扛不住误报时用，取精确率优先的前 2"
+    },
+    "few_false_negative": {
+      "top_k": 3,
+      "sort_key": "recall_rank",
+      "description": "少漏报：节能量考核期用，取召回率优先的前 3"
+    },
+    "balanced": {
+      "top_k": 3,
+      "sort_key": "TSB_AD_overall",
+      "description": "均衡：默认档，按基准综合排序取前 3"
+    }
+  },
+  "routing_rules": [
+    {
+      "id": "R-TS-001",
+      "conditions": [
+        {"field": "data_type", "op": "eq", "value": "time_series"}
+      ],
+      "priority": "balanced",
+      "recommendations": [
+        {"detector": "matrix_profile", "confidence": 0.80},
+        {"detector": "kshape", "confidence": 0.70},
+        {"detector": "iforest", "confidence": 0.60},
+        {"detector": "spectral_residual", "confidence": 0.50},
+        {"detector": "ecod", "confidence": 0.45}
+      ],
+      "reason": "时序模态默认序",
+      "evidence": ["kb_default"]
+    },
+    {
+      "id": "R-TS-FP-002",
+      "conditions": [
+        {"field": "data_type", "op": "eq", "value": "time_series"},
+        {"field": "priority", "op": "eq", "value": "few_false_positive"}
+      ],
+      "priority": "few_false_positive",
+      "recommendations": [
+        {"detector": "kshape", "confidence": 0.85},
+        {"detector": "matrix_profile", "confidence": 0.80},
+        {"detector": "iforest", "confidence": 0.60}
+      ],
+      "reason": "少误报档：精确率优先（巡检班场景）",
+      "evidence": ["priority_axis:few_false_positive"]
+    },
+    {
+      "id": "R-TS-FN-003",
+      "conditions": [
+        {"field": "data_type", "op": "eq", "value": "time_series"},
+        {"field": "priority", "op": "eq", "value": "few_false_negative"}
+      ],
+      "priority": "few_false_negative",
+      "recommendations": [
+        {"detector": "ecod", "confidence": 0.85},
+        {"detector": "spectral_residual", "confidence": 0.80},
+        {"detector": "iforest", "confidence": 0.72}
+      ],
+      "reason": "少漏报档：召回率优先（节能量考核期场景）",
+      "evidence": ["priority_axis:few_false_negative"]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/">
+    <file alias="icons/arrow_forward.svg">assets/icons/arrow_forward.svg</file>
+    <file alias="icons/check.svg">assets/icons/check.svg</file>
+    <file alias="icons/check_inverse.svg">assets/icons/check_inverse.svg</file>
+    <file alias="icons/chevron_down.svg">assets/icons/chevron_down.svg</file>
+    <file alias="icons/chevron_right.svg">assets/icons/chevron_right.svg</file>
+    <file alias="icons/close.svg">assets/icons/close.svg</file>
+    <file alias="icons/error.svg">assets/icons/error.svg</file>
+    <file alias="icons/filter.svg">assets/icons/filter.svg</file>
+    <file alias="icons/history.svg">assets/icons/history.svg</file>
+    <file alias="icons/inbox.svg">assets/icons/inbox.svg</file>
+    <file alias="icons/info.svg">assets/icons/info.svg</file>
+    <file alias="icons/list.svg">assets/icons/list.svg</file>
+    <file alias="icons/refresh.svg">assets/icons/refresh.svg</file>
+    <file alias="icons/schedule.svg">assets/icons/schedule.svg</file>
+    <file alias="icons/search.svg">assets/icons/search.svg</file>
+    <file alias="icons/send.svg">assets/icons/send.svg</file>
+    <file alias="icons/speed.svg">assets/icons/speed.svg</file>
+    <file alias="icons/trending_down.svg">assets/icons/trending_down.svg</file>
+    <file alias="icons/trending_up.svg">assets/icons/trending_up.svg</file>
+    <file alias="icons/warning.svg">assets/icons/warning.svg</file>
+</qresource>
+</RCC>

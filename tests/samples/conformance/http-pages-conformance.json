@@ -1,0 +1,90 @@
+[
+  {
+    "items": [
+      {
+        "meter_id": "E-CF-101",
+        "building_code": "住院部楼",
+        "dept_code": "住院部一区",
+        "unit": "kWh",
+        "read_ts": "2026-10-31",
+        "cum_value": 10100,
+        "period_value": 320,
+        "multiplier": 1,
+        "meter_model": "DT862",
+        "status": "normal",
+        "source_row": 4
+      },
+      {
+        "meter_id": "W-CF-201",
+        "building_code": "住院部楼",
+        "dept_code": "住院部二区",
+        "unit": "m3",
+        "read_ts": "2026-10-31",
+        "cum_value": 8200.5,
+        "period_value": 145,
+        "multiplier": 1,
+        "meter_model": "IC卡",
+        "status": "normal",
+        "source_row": 5
+      },
+      {
+        "meter_id": "E-CF-102",
+        "building_code": "门诊楼",
+        "dept_code": "门诊大厅",
+        "unit": "kWh",
+        "read_ts": "2026-10-31",
+        "cum_value": 23300,
+        "period_value": 750,
+        "multiplier": 2,
+        "meter_model": "DT862",
+        "status": "normal",
+        "source_row": 6
+      }
+    ],
+    "next_cursor": "1"
+  },
+  {
+    "items": [
+      {
+        "meter_id": "S-CF-301",
+        "building_code": "门诊楼",
+        "dept_code": "动力科",
+        "unit": "t",
+        "read_ts": "2026-10-31",
+        "cum_value": 4560.25,
+        "period_value": 88.5,
+        "multiplier": 1,
+        "meter_model": "DT135",
+        "status": "fault",
+        "source_row": 7
+      },
+      {
+        "meter_id": "E-CF-103",
+        "building_code": "动力中心",
+        "dept_code": "动力科",
+        "unit": "kWh",
+        "read_ts": "2026-10-31",
+        "cum_value": 9900,
+        "period_value": 0,
+        "multiplier": 1,
+        "meter_model": "DT862",
+        "status": "stopped",
+        "source_row": 8
+      },
+      {
+        "meter_id": "W-CF-202",
+        "building_code": "动力中心",
+        "dept_code": "动力科",
+        "unit": "m3",
+        "read_ts": "2026-10-31",
+        "cum_value": 1200,
+        "period_value": 36,
+        "multiplier": null,
+        "meter_model": "IC卡",
+        "status": "normal",
+        "source_row": 9
+      }
+    ],
+    "next_cursor": null
+  }
+]
